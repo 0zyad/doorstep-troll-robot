@@ -1,0 +1,309 @@
+/* =========================================================
+   styles.css — UNIT-7 Doorstep Troll Robot UI
+   Dark robotic theme. Full-viewport iPad kiosk layout.
+   ========================================================= */
+
+/* ── Reset ─────────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #0a0a0f;
+  color: #00f5ff;
+  font-family: 'Courier New', 'Courier', monospace;
+  /* Prevent Safari bounce scroll */
+  position: fixed;
+  overscroll-behavior: none;
+}
+
+/* ── Space/grid background ──────────────────────────────── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(0, 245, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 245, 255, 0.04) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Subtle vignette */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(ellipse at center,
+    transparent 40%,
+    rgba(0, 0, 5, 0.75) 100%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* ── Face container ─────────────────────────────────────── */
+#face-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100vw;
+  height: 100vh;
+  z-index: 2;
+}
+
+#robot-face {
+  width: min(80vw, 70vh);
+  height: auto;
+  max-width: 600px;
+  /* Idle breathing float */
+  animation: idle-float 4s ease-in-out infinite;
+  transform-origin: center center;
+  filter: drop-shadow(0 0 30px rgba(0, 245, 255, 0.2));
+  transition: filter 0.5s ease;
+}
+
+/* ── Idle float animation ───────────────────────────────── */
+@keyframes idle-float {
+  0%, 100% { transform: translateY(0px) scale(1, 1); }
+  50%       { transform: translateY(-8px) scale(1.005, 1.005); }
+}
+
+/* ── Wake pop animation ────────────────────────────────── */
+@keyframes wake-pop {
+  0%   { transform: scale(0.95); }
+  50%  { transform: scale(1.08); }
+  100% { transform: scale(1.0); }
+}
+
+/* ── Laugh bounce animation ─────────────────────────────── */
+@keyframes laugh-bounce {
+  0%, 100% { transform: translateY(0) rotate(0deg) scale(1); }
+  20%       { transform: translateY(-12px) rotate(-1.5deg) scale(1.03, 0.98); }
+  40%       { transform: translateY(4px) rotate(1.5deg) scale(0.98, 1.03); }
+  60%       { transform: translateY(-8px) rotate(-1deg) scale(1.02, 0.99); }
+  80%       { transform: translateY(2px) rotate(0.5deg) scale(0.99, 1.01); }
+}
+
+/* ── Suspicious lean ────────────────────────────────────── */
+@keyframes suspicious-lean {
+  0%, 100% { transform: translateX(0) scale(1, 0.97); }
+  50%       { transform: translateX(3px) scale(1.01, 0.97); }
+}
+
+/* ── Expression-specific overrides on #robot-face ─────── */
+#face-container.expression-laugh #robot-face {
+  animation: laugh-bounce 0.5s ease-in-out infinite !important;
+  filter: drop-shadow(0 0 40px rgba(0, 245, 255, 0.5));
+}
+
+#face-container.expression-angry #robot-face {
+  animation: idle-float 4s ease-in-out infinite !important;
+  filter: drop-shadow(0 0 35px rgba(255, 51, 51, 0.5));
+}
+
+#face-container.expression-suspicious #robot-face {
+  animation: suspicious-lean 3s ease-in-out infinite !important;
+  filter: drop-shadow(0 0 25px rgba(0, 200, 238, 0.3));
+}
+
+#face-container.expression-wake #robot-face {
+  animation: wake-pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards !important;
+}
+
+/* ── Status overlay (top-right) ─────────────────────────── */
+#status-overlay {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(0, 0, 10, 0.7);
+  border: 1px solid rgba(0, 245, 255, 0.25);
+  border-radius: 6px;
+  padding: 6px 12px;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(0, 245, 255, 0.7);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  pointer-events: none;
+}
+
+/* Connection dot */
+.conn-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.conn-dot.connected    { background: #00ff88; box-shadow: 0 0 6px #00ff88; }
+.conn-dot.disconnected { background: #ff3333; box-shadow: 0 0 6px #ff3333;
+                          animation: blink-dot 1s step-end infinite; }
+.conn-dot.connecting   { background: #ffaa00; box-shadow: 0 0 6px #ffaa00;
+                          animation: blink-dot 0.5s step-end infinite; }
+
+@keyframes blink-dot {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.2; }
+}
+
+/* ── Subtitle bar (bottom centre) ───────────────────────── */
+#subtitle-bar {
+  position: fixed;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 100;
+  max-width: 80vw;
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+#subtitle-text {
+  background: rgba(0, 0, 10, 0.85);
+  border: 1px solid rgba(0, 245, 255, 0.3);
+  border-radius: 6px;
+  padding: 8px 20px;
+  font-size: 15px;
+  line-height: 1.4;
+  color: #00f5ff;
+  text-align: center;
+  letter-spacing: 0.04em;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+#subtitle-text.visible {
+  opacity: 1;
+}
+
+/* ── Simulation control panel (bottom) ──────────────────── */
+#sim-panel {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 200;
+  background: rgba(4, 8, 20, 0.92);
+  border-top: 1px solid rgba(0, 245, 255, 0.4);
+  padding: 16px 20px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  /* Glass morphism edge glow */
+  box-shadow: 0 -4px 40px rgba(0, 245, 255, 0.15);
+  transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+#sim-panel.hidden {
+  transform: translateY(100%);
+}
+
+#sim-panel-title {
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: rgba(0, 245, 255, 0.5);
+  margin-bottom: 4px;
+}
+
+#sim-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+#sim-scenario-row {
+  display: flex;
+  gap: 10px;
+}
+
+.sim-btn {
+  background: rgba(0, 245, 255, 0.08);
+  border: 1px solid rgba(0, 245, 255, 0.4);
+  border-radius: 6px;
+  color: #00f5ff;
+  font-family: 'Courier New', monospace;
+  font-size: 13px;
+  letter-spacing: 0.05em;
+  padding: 10px 16px;
+  cursor: pointer;
+  transition: background 0.15s ease, box-shadow 0.15s ease;
+  flex: 1;
+  min-width: 120px;
+}
+
+.sim-btn:active {
+  background: rgba(0, 245, 255, 0.25);
+  box-shadow: 0 0 12px rgba(0, 245, 255, 0.4);
+}
+
+.sim-btn-wide {
+  flex: 2;
+}
+
+.sim-btn-close {
+  background: rgba(255, 51, 51, 0.08);
+  border-color: rgba(255, 51, 51, 0.4);
+  color: #ff3333;
+  flex: 1;
+}
+
+.sim-btn-close:active {
+  background: rgba(255, 51, 51, 0.25);
+}
+
+/* ── LED pulse keyframes ─────────────────────────────────── */
+@keyframes led-pulse {
+  0%, 100% { opacity: 0.8; }
+  50%       { opacity: 0.2; }
+}
+
+@keyframes led-pulse-fast {
+  0%, 100% { opacity: 0.9; }
+  50%       { opacity: 0.1; }
+}
+
+/* ── Scan-line overlay on entire viewport ───────────────── */
+/* Applied as repeating gradient to body */
+body {
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(0, 0, 0, 0.08) 2px,
+      rgba(0, 0, 0, 0.08) 4px
+    );
+}
+
+/* ── Utility: visually hidden ───────────────────────────── */
+.visually-hidden {
+  position: absolute;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  white-space: nowrap;
+}

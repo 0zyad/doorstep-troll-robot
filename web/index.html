@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-fullscreen" />
+  <meta name="theme-color" content="#0a0a0f" />
+  <title>UNIT-7 — Doorstep Security</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+
+  <!-- ───────────────────────────── ROBOT FACE ──────────────────────────── -->
+  <div id="face-container">
+    <svg id="robot-face" viewBox="0 0 400 460" xmlns="http://www.w3.org/2000/svg"
+         aria-label="UNIT-7 Robot Face">
+
+      <!-- ── Outer glow ring ── -->
+      <defs>
+        <filter id="glow-cyan" x="-30%" y="-30%" width="160%" height="160%">
+          <feGaussianBlur stdDeviation="6" result="blur"/>
+          <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+        <filter id="glow-red" x="-30%" y="-30%" width="160%" height="160%">
+          <feGaussianBlur stdDeviation="8" result="blur"/>
+          <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+        <filter id="glow-soft" x="-20%" y="-20%" width="140%" height="140%">
+          <feGaussianBlur stdDeviation="3" result="blur"/>
+          <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+        <radialGradient id="face-bg-gradient" cx="50%" cy="45%" r="52%">
+          <stop offset="0%" stop-color="#0d1a2a"/>
+          <stop offset="100%" stop-color="#060810"/>
+        </radialGradient>
+        <clipPath id="eye-clip-left">
+          <polygon points="100,140 160,120 180,160 160,200 100,200 80,160"/>
+        </clipPath>
+        <clipPath id="eye-clip-right">
+          <polygon points="220,140 280,120 320,160 300,200 240,200 220,160"/>
+        </clipPath>
+        <!-- Scanline overlay pattern -->
+        <pattern id="scanlines" x="0" y="0" width="400" height="4" patternUnits="userSpaceOnUse">
+          <rect x="0" y="0" width="400" height="2" fill="rgba(0,0,0,0.15)"/>
+        </pattern>
+      </defs>
+
+      <!-- ── Head outer shell ── -->
+      <ellipse id="head-shell" cx="200" cy="230" rx="175" ry="195"
+               fill="url(#face-bg-gradient)"
+               stroke="#00f5ff" stroke-width="2.5"
+               filter="url(#glow-cyan)"/>
+
+      <!-- ── Circuit board decorations ── -->
+      <g id="circuit-deco" stroke="#00f5ff" stroke-width="1" fill="none" opacity="0.35">
+        <!-- Left side circuits -->
+        <line x1="25" y1="200" x2="60" y2="200"/>
+        <line x1="60" y1="200" x2="60" y2="230"/>
+        <line x1="60" y1="230" x2="40" y2="230"/>
+        <circle cx="40" cy="230" r="3" fill="#00f5ff"/>
+        <line x1="25" y1="270" x2="55" y2="270"/>
+        <line x1="55" y1="255" x2="55" y2="285"/>
+        <circle cx="55" cy="255" r="2.5" fill="#00f5ff"/>
+        <circle cx="55" cy="285" r="2.5" fill="#00f5ff"/>
+        <!-- Right side circuits -->
+        <line x1="375" y1="200" x2="340" y2="200"/>
+        <line x1="340" y1="200" x2="340" y2="230"/>
+        <line x1="340" y1="230" x2="360" y2="230"/>
+        <circle cx="360" cy="230" r="3" fill="#00f5ff"/>
+        <line x1="375" y1="270" x2="345" y2="270"/>
+        <line x1="345" y1="255" x2="345" y2="285"/>
+        <circle cx="345" cy="255" r="2.5" fill="#00f5ff"/>
+        <circle cx="345" cy="285" r="2.5" fill="#00f5ff"/>
+        <!-- Bottom circuits -->
+        <line x1="150" y1="415" x2="150" y2="440"/>
+        <line x1="150" y1="440" x2="130" y2="440"/>
+        <line x1="250" y1="415" x2="250" y2="440"/>
+        <line x1="250" y1="440" x2="270" y2="440"/>
+      </g>
+
+      <!-- ── Antenna ── -->
+      <g id="antenna">
+        <line x1="200" y1="35" x2="200" y2="10" stroke="#00f5ff" stroke-width="3"/>
+        <circle id="antenna-tip" cx="200" cy="8" r="6" fill="#00f5ff" filter="url(#glow-cyan)"/>
+        <line x1="180" y1="22" x2="220" y2="22" stroke="#00f5ff" stroke-width="2"/>
+        <circle cx="180" cy="22" r="3" fill="#00f5ff"/>
+        <circle cx="220" cy="22" r="3" fill="#00f5ff"/>
+      </g>
+
+      <!-- ── LEFT EYE ── -->
+      <g id="eye-left">
+        <!-- Hex eye socket -->
+        <polygon id="eye-socket-left"
+          points="100,142 158,118 182,158 162,202 104,202 80,162"
+          fill="#041220" stroke="#00f5ff" stroke-width="2"
+          filter="url(#glow-soft)"/>
+        <!-- Inner eye background -->
+        <polygon
+          points="108,148 154,128 174,162 158,196 112,196 90,162"
+          fill="#020b14"/>
+        <!-- Iris ring -->
+        <ellipse id="iris-left" cx="132" cy="162" rx="28" ry="28"
+                 fill="none" stroke="#00f5ff" stroke-width="3"
+                 filter="url(#glow-cyan)"/>
+        <!-- Inner iris -->
+        <ellipse cx="132" cy="162" rx="20" ry="20" fill="#021830"/>
+        <!-- Pupil -->
+        <ellipse id="pupil-left" cx="132" cy="162" rx="10" ry="10"
+                 fill="#00f5ff" filter="url(#glow-cyan)"/>
+        <!-- Pupil highlight -->
+        <ellipse cx="136" cy="158" rx="3" ry="3" fill="white" opacity="0.6"/>
+        <!-- Eyelid (for blinking — covers eye when lowered) -->
+        <polygon id="eyelid-left"
+          points="100,142 158,118 182,158 162,202 104,202 80,162"
+          fill="#041220" stroke="none"
+          transform="translate(0,-100)"
+          opacity="0"/>
+      </g>
+
+      <!-- ── RIGHT EYE ── -->
+      <g id="eye-right">
+        <!-- Hex eye socket -->
+        <polygon id="eye-socket-right"
+          points="218,118 278,118 322,158 302,202 238,202 218,162"
+          fill="#041220" stroke="#00f5ff" stroke-width="2"
+          filter="url(#glow-soft)"/>
+        <!-- Inner eye background -->
+        <polygon
+          points="226,126 272,126 312,162 294,196 244,196 226,162"
+          fill="#020b14"/>
+        <!-- Iris ring -->
+        <ellipse id="iris-right" cx="268" cy="162" rx="28" ry="28"
+                 fill="none" stroke="#00f5ff" stroke-width="3"
+                 filter="url(#glow-cyan)"/>
+        <!-- Inner iris -->
+        <ellipse cx="268" cy="162" rx="20" ry="20" fill="#021830"/>
+        <!-- Pupil -->
+        <ellipse id="pupil-right" cx="268" cy="162" rx="10" ry="10"
+                 fill="#00f5ff" filter="url(#glow-cyan)"/>
+        <!-- Pupil highlight -->
+        <ellipse cx="272" cy="158" rx="3" ry="3" fill="white" opacity="0.6"/>
+        <!-- Eyelid -->
+        <polygon id="eyelid-right"
+          points="218,118 278,118 322,158 302,202 238,202 218,162"
+          fill="#041220" stroke="none"
+          transform="translate(0,-100)"
+          opacity="0"/>
+      </g>
+
+      <!-- ── EYEBROWS (mechanical, segmented) ── -->
+      <g id="eyebrows">
+        <!-- Left eyebrow — 4 segments -->
+        <g id="eyebrow-left" stroke="#00f5ff" stroke-width="4" stroke-linecap="round">
+          <line id="eb-left-1" x1="85"  y1="122" x2="100" y2="116"/>
+          <line id="eb-left-2" x1="104" y1="114" x2="120" y2="110"/>
+          <line id="eb-left-3" x1="124" y1="108" x2="140" y2="107"/>
+          <line id="eb-left-4" x1="144" y1="108" x2="158" y2="112"/>
+        </g>
+        <!-- Right eyebrow — 4 segments -->
+        <g id="eyebrow-right" stroke="#00f5ff" stroke-width="4" stroke-linecap="round">
+          <line id="eb-right-1" x1="242" y1="112" x2="258" y2="108"/>
+          <line id="eb-right-2" x1="262" y1="107" x2="278" y2="108"/>
+          <line id="eb-right-3" x1="282" y1="109" x2="298" y2="113"/>
+          <line id="eb-right-4" x1="302" y1="115" x2="315" y2="122"/>
+        </g>
+      </g>
+
+      <!-- ── CHEEK LEDs ── -->
+      <g id="cheek-leds">
+        <!-- Left cheek -->
+        <circle id="led-left-1" cx="68" cy="185" r="4" fill="#00f5ff" opacity="0.8"/>
+        <circle id="led-left-2" cx="68" cy="200" r="4" fill="#00f5ff" opacity="0.6"/>
+        <circle id="led-left-3" cx="68" cy="215" r="4" fill="#00f5ff" opacity="0.4"/>
+        <!-- Right cheek -->
+        <circle id="led-right-1" cx="332" cy="185" r="4" fill="#00f5ff" opacity="0.8"/>
+        <circle id="led-right-2" cx="332" cy="200" r="4" fill="#00f5ff" opacity="0.6"/>
+        <circle id="led-right-3" cx="332" cy="215" r="4" fill="#00f5ff" opacity="0.4"/>
+      </g>
+
+      <!-- ── MOUTH DISPLAY ── -->
+      <g id="mouth-group">
+        <!-- Outer mouth frame -->
+        <rect id="mouth-frame" x="110" y="280" width="180" height="70" rx="8"
+              fill="#041220" stroke="#00f5ff" stroke-width="2"
+              filter="url(#glow-soft)"/>
+        <!-- Inner mouth area -->
+        <rect x="116" y="286" width="168" height="58" rx="5" fill="#020b14"/>
+
+        <!-- Mouth display elements — neutral/idle flat line -->
+        <g id="mouth-idle">
+          <line x1="130" y1="315" x2="270" y2="315"
+                stroke="#00f5ff" stroke-width="3" stroke-linecap="round"/>
+        </g>
+
+        <!-- Mouth — slight smile (watchful/smug) -->
+        <g id="mouth-smile" opacity="0">
+          <path d="M 130 310 Q 200 330 270 310"
+                fill="none" stroke="#00f5ff" stroke-width="3" stroke-linecap="round"/>
+        </g>
+
+        <!-- Mouth — talking open -->
+        <g id="mouth-talk-open" opacity="0">
+          <rect x="140" y="291" width="120" height="48" rx="4"
+                fill="#000810" stroke="#00f5ff" stroke-width="1.5"/>
+          <ellipse cx="200" cy="315" rx="50" ry="18" fill="#001830"/>
+          <!-- Teeth top -->
+          <line x1="165" y1="302" x2="235" y2="302"
+                stroke="#00f5ff" stroke-width="1.5" opacity="0.5"/>
+        </g>
+
+        <!-- Mouth — talking closed -->
+        <g id="mouth-talk-closed" opacity="0">
+          <line x1="140" y1="315" x2="260" y2="315"
+                stroke="#00f5ff" stroke-width="4" stroke-linecap="round"/>
+          <line x1="145" y1="308" x2="255" y2="308"
+                stroke="#00f5ff" stroke-width="1.5" opacity="0.4"/>
+          <line x1="145" y1="322" x2="255" y2="322"
+                stroke="#00f5ff" stroke-width="1.5" opacity="0.4"/>
+        </g>
+
+        <!-- Mouth — frown (suspicious/angry) -->
+        <g id="mouth-frown" opacity="0">
+          <path d="M 130 325 Q 200 305 270 325"
+                fill="none" stroke="#ff3333" stroke-width="3" stroke-linecap="round"/>
+        </g>
+
+        <!-- Mouth — laugh/open wide -->
+        <g id="mouth-laugh" opacity="0">
+          <rect x="130" y="287" width="140" height="54" rx="8"
+                fill="#001020" stroke="#00f5ff" stroke-width="2"/>
+          <ellipse cx="200" cy="314" rx="58" ry="22" fill="#000a18"/>
+          <!-- Laugh lines at corners -->
+          <line x1="130" y1="287" x2="118" y2="278" stroke="#00f5ff" stroke-width="2"/>
+          <line x1="270" y1="287" x2="282" y2="278" stroke="#00f5ff" stroke-width="2"/>
+        </g>
+
+        <!-- Mouth — listening (slightly open, attentive) -->
+        <g id="mouth-listen" opacity="0">
+          <ellipse cx="200" cy="315" rx="40" ry="10"
+                   fill="#001020" stroke="#00f5ff" stroke-width="2"/>
+        </g>
+
+        <!-- Scan effect line across mouth -->
+        <rect id="mouth-scan" x="116" y="286" width="4" height="58"
+              fill="#00f5ff" opacity="0.3">
+          <animate attributeName="x" from="116" to="284" dur="2s"
+                   repeatCount="indefinite"/>
+        </rect>
+      </g>
+
+      <!-- ── Nose / Centre indicator ── -->
+      <g id="nose-indicator">
+        <line x1="200" y1="220" x2="200" y2="255"
+              stroke="#00f5ff" stroke-width="2" opacity="0.4"/>
+        <circle cx="200" cy="260" r="4" fill="#00f5ff" opacity="0.5"/>
+      </g>
+
+      <!-- ── Bottom chin detail ── -->
+      <g id="chin-detail" stroke="#00f5ff" stroke-width="1.5" fill="none" opacity="0.4">
+        <line x1="160" y1="395" x2="170" y2="405"/>
+        <line x1="175" y1="407" x2="200" y2="410"/>
+        <line x1="205" y1="410" x2="230" y2="407"/>
+        <line x1="235" y1="405" x2="245" y2="395"/>
+      </g>
+
+      <!-- ── Scanline overlay (covers entire head) ── -->
+      <ellipse cx="200" cy="230" rx="175" ry="195"
+               fill="url(#scanlines)" opacity="0.4"
+               pointer-events="none"/>
+
+    </svg>
+  </div><!-- #face-container -->
+
+
+  <!-- ───────────────────── STATUS OVERLAY ─────────────────────── -->
+  <div id="status-overlay">
+    <div id="conn-indicator" class="conn-dot disconnected"></div>
+    <span id="status-state">IDLE</span>
+    <span id="status-suspicion">SUS: 0</span>
+    <span id="status-time"></span>
+  </div>
+
+
+  <!-- ───────────────────── SUBTITLE LINE ──────────────────────── -->
+  <div id="subtitle-bar">
+    <span id="subtitle-text"></span>
+  </div>
+
+
+  <!-- ────────────────── SIMULATION PANEL ─────────────────────── -->
+  <!-- Hidden by default — revealed by triple-tap anywhere -->
+  <div id="sim-panel" class="hidden">
+    <div id="sim-panel-title">UNIT-7 Simulation Controls</div>
+    <div id="sim-buttons">
+      <button class="sim-btn" data-action="person_enter">Person Enter</button>
+      <button class="sim-btn" data-action="person_leave">Person Leave</button>
+      <button class="sim-btn" data-action="increase_suspicion">Raise Suspicion</button>
+      <button class="sim-btn" data-action="speak_transcript">Visitor Speaks</button>
+    </div>
+    <div id="sim-scenario-row">
+      <button id="btn-full-scenario" class="sim-btn sim-btn-wide">Run Full Scenario</button>
+      <button id="btn-close-sim" class="sim-btn sim-btn-close">Close</button>
+    </div>
+  </div>
+
+
+  <!-- ───────────────────── SCRIPTS ───────────────────────────── -->
+  <script src="/static/audio.js"></script>
+  <script src="/static/mic.js"></script>
+  <script src="/static/face.js"></script>
+  <script src="/static/app.js"></script>
+
+</body>
+</html>
