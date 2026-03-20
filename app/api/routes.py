@@ -13,7 +13,7 @@ from pathlib import Path
 from typing import Any, Dict
 
 from fastapi import APIRouter, HTTPException, WebSocket, WebSocketDisconnect
-from fastapi.responses import FileResponse, JSONResponse
+from fastapi.responses import FileResponse, JSONResponse, StreamingResponse
 from pydantic import BaseModel
 
 logger = logging.getLogger(__name__)
@@ -25,16 +25,18 @@ _state_machine = None
 _ws_manager = None
 _event_bus = None
 _config = None
+_camera = None
 _start_time = time.time()
 
 
-def inject_dependencies(state_machine, ws_manager, event_bus, config):
+def inject_dependencies(state_machine, ws_manager, event_bus, config, camera=None):
     """Called from main.py to inject live singletons into the routes module."""
-    global _state_machine, _ws_manager, _event_bus, _config
+    global _state_machine, _ws_manager, _event_bus, _config, _camera
     _state_machine = state_machine
     _ws_manager = ws_manager
     _event_bus = event_bus
     _config = config
+    _camera = camera
 
 
 # ── Static file serving ───────────────────────────────────────────────────────
@@ -84,6 +86,40 @@ async def get_config():
     if _config is None:
         return {}
     return _config.summary()
+
+
+# ── MJPEG camera stream ───────────────────────────────────────────────────────
+
+async def _mjpeg_generator():
+    """Yield MJPEG frames from the camera at ~10 fps."""
+    try:
+        import cv2
+    except ImportError:
+        return
+
+    interval = 1 / 10  # 10 fps is plenty for a preview
+    while True:
+        frame = _camera.get_frame() if _camera else None
+        if frame is not None:
+            small = cv2.resize(frame, (320, 180))
+            ret, buf = cv2.imencode('.jpg', small, [cv2.IMWRITE_JPEG_QUALITY, 75])
+            if ret:
+                yield (
+                    b'--frame\r\n'
+                    b'Content-Type: image/jpeg\r\n\r\n'
+                    + buf.tobytes()
+                    + b'\r\n'
+                )
+        await asyncio.sleep(interval)
+
+
+@router.get("/video_feed")
+async def video_feed():
+    """Live MJPEG stream from the camera (320×180 @ ~10 fps)."""
+    return StreamingResponse(
+        _mjpeg_generator(),
+        media_type="multipart/x-mixed-replace; boundary=frame",
+    )
 
 
 # ── Simulation controls ───────────────────────────────────────────────────────

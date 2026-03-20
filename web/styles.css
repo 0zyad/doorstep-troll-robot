@@ -119,6 +119,86 @@ body::after {
   animation: wake-pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards !important;
 }
 
+/* ── Camera preview box (bottom-left) ──────────────────── */
+#cam-preview {
+  position: fixed;
+  bottom: 16px;
+  left: 16px;
+  z-index: 100;
+  width: 200px;
+  background: rgba(0, 0, 10, 0.82);
+  border: 1px solid rgba(0, 245, 255, 0.25);
+  border-radius: 8px;
+  overflow: hidden;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  pointer-events: none;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+}
+
+#cam-preview-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-bottom: 1px solid rgba(0, 245, 255, 0.15);
+}
+
+#cam-preview-dot {
+  font-size: 10px;
+  color: rgba(0, 245, 255, 0.5);
+  animation: cam-pulse 2s ease-in-out infinite;
+}
+
+#cam-preview.person-detected #cam-preview-dot {
+  color: #00ff88;
+  animation: cam-pulse-fast 0.6s ease-in-out infinite;
+}
+
+#cam-preview.person-detected {
+  border-color: rgba(0, 255, 136, 0.35);
+}
+
+#cam-preview-label {
+  font-size: 9px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: rgba(0, 245, 255, 0.4);
+  font-family: 'Courier New', monospace;
+}
+
+#cam-preview-status {
+  font-size: 9px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(0, 245, 255, 0.8);
+  font-family: 'Courier New', monospace;
+  margin-left: auto;
+}
+
+#cam-preview.person-detected #cam-preview-status {
+  color: #00ff88;
+}
+
+#cam-feed {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  background: #000;
+}
+
+@keyframes cam-pulse {
+  0%, 100% { opacity: 0.5; }
+  50%       { opacity: 1; }
+}
+
+@keyframes cam-pulse-fast {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.4; }
+}
+
 /* ── Status overlay (top-right) ─────────────────────────── */
 #status-overlay {
   position: fixed;

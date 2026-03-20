@@ -140,6 +140,7 @@ async def startup_event():
         ws_manager=ws_manager,
         event_bus=event_bus,
         config=config,
+        camera=_camera,
     )
 
     # ── Start camera ───────────────────────────────────────────────────────────

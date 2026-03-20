@@ -32,6 +32,7 @@
   let statusState, statusSuspicion, statusTime, connIndicator;
   let subtitleText;
   let simPanel, simButtons;
+  let camPreview, camPreviewStatus;
 
   // ── Init ──────────────────────────────────────────────────────────────────
 
@@ -43,6 +44,8 @@
     connIndicator    = document.getElementById('conn-indicator');
     subtitleText     = document.getElementById('subtitle-text');
     simPanel         = document.getElementById('sim-panel');
+    camPreview       = document.getElementById('cam-preview');
+    camPreviewStatus = document.getElementById('cam-preview-status');
 
     // Bind simulation buttons
     document.querySelectorAll('.sim-btn[data-action]').forEach(btn => {
@@ -269,6 +272,19 @@
     const present = data.present;
     const time    = data.time_at_door || 0;
     updateStatusOverlay(currentState, data.suspicion_score || suspicionScore, time);
+    updateCamStatus(present, time);
+  }
+
+  function updateCamStatus(present, timeAtDoor) {
+    if (!camPreview || !camPreviewStatus) return;
+    if (present) {
+      camPreview.classList.add('person-detected');
+      const secs = timeAtDoor != null ? Math.round(timeAtDoor) : 0;
+      camPreviewStatus.textContent = `PERSON ${secs}s`;
+    } else {
+      camPreview.classList.remove('person-detected');
+      camPreviewStatus.textContent = 'SCANNING...';
+    }
   }
 
   // ── Microphone integration ────────────────────────────────────────────────
